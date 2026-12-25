@@ -1,0 +1,48 @@
+Tổng hợp bảo trì chuyên sâu Chiller
+1. Bảo trì chuyên sâu Chiller 1, 3, 4, 5 (Cty Konia) — tháng 09/2026
+Nguồn: BAO CAO TUAN 03 THANG 09.2026.md (tuần 14/9–20/9/2026)
+
+Chiller	Nội dung bảo trì	Kết quả ghi nhận	Ngày
+Chiller 3	Cty Konia bảo trì chuyên sâu (đánh ống bình ngưng, kiểm tra sensor đầu ra bình bay hơi) theo PCT 055A	Trước: Approach bay hơi 1.9 / ngưng 7.3, tải 81%. Sau: Approach bay hơi -0.5 (bất thường, đã báo đội Điện lạnh) / ngưng 1.2, tải 82%. Thay mới 1 sensor nước lạnh đầu ra → approach bay hơi về 0.6	14,15/09/2026
+Chiller 1	Cty Konia bảo trì chuyên sâu (đánh ống bình ngưng, kiểm tra sensor đầu ra bình bay hơi) theo PCT 055A	Trước: Approach bay hơi 1.2 / ngưng 2.1, tải 89%. Sau: không thay đổi (1.2 / 2.1, tải 89%). Tiếp tục vận hành và theo dõi	15/09/2026
+Chiller 4	Bảo trì chuyên sâu (Konia + đội Điện lạnh + đội Điện). Lấy thanh đồng động lực số 5 của Chiller 2 thay cho thanh đồng động lực số 5 của Chiller 4 (phát hiện cháy cách nhiệt, nám ngày 31/7/2026)	Đã xong	16/09/2026
+Chiller 1	Vệ sinh tủ động lực, kiểm tra sensor nước lạnh, gá, purge, bơm dầu, đo điện trở, điện trở cách điện	Đã xong	17/09/2026
+Chiller 3	Vệ sinh tủ động lực, kiểm tra sensor nước lạnh, gas, purge, bơm dầu, đo điện trở cách điện. Vệ sinh tiếp điểm khởi động từ 2K3 (khởi động sao) — phát hiện bulong tuôn ren, nhà thầu taro lại ren; thay phin lọc ẩm, phin lọc gas, phin lọc dầu	Chiller 3 hoạt động bình thường sau bảo trì	18,19/09/2026
+Chiller 5	Vệ sinh, kiểm tra, đo cách điện, đo điện trở tủ động lực; thay phin lọc ẩm, phin lọc gas; đo điện trở cách điện bơm dầu, purge, pump out; kiểm tra sensor bảo vệ (nước ra, gas, áp suất cao)	Đã xong	19/09/2026
+2. Bảo trì chuyên sâu Chiller 1, 4, 5 — tháng 10/2026
+Nguồn: BAO CAO TUAN 01 THANG 10.2026.md (tuần 28/9–4/10/2026)
+
+Đội Điện lạnh giám sát Cty Vpower bảo trì chuyên sâu Chiller 1 và Chiller 4 (đo rung động). Đo điện online, offline — đã xong ngày 28/09/2026.
+
+3. Bảo trì chuyên sâu Chiller 1, 3, 4, 5 — tháng 09/2026 (tuần 4)
+Nguồn: BAO CAO TUAN 04 THANG 09.2026.md (tuần 21/9–27/9/2026)
+
+Cty Konia bảo trì chuyên sâu:
+
+Đo nhiệt độ tủ động lực và chạy tuần hoàn gas Chiller 5
+
+Thay phin lọc ẩm và lọc gas Chiller 4
+
+Thay phin lọc ẩm Chiller 1
+
+→ Đã xong ngày 21/09/2026
+
+Tiếp tục: thay lọc dầu Chiller 1, 4; thay phin lọc gas Chiller 1; kiểm tra sensor và chức năng bảo vệ áp thấp/cao Chiller 4; thay dầu, lọc dầu Chiller 5; đo rung động motor Chiller 1, 3, 4, 5 → Đã xong ngày 22,23/09/2026
+
+4. Các nội dung liên quan khác
+Chiller 5 báo lỗi "Low differential oil press" — đội lạnh kiểm tra, bấm lại đầu cos bơm dầu, hoạt động bình thường (15/04/2026 — tuần 03 tháng 04).
+
+Chiller 4 báo lỗi "low differential oil press" — đội Điện lạnh kiểm tra xử lý xong (30/07/2026 — tuần 05 tháng 07).
+
+Cty Konia vào xử lý hóa chất cho Chiller số 3, tiếp tục theo dõi (30/07/2026 — tuần 05 tháng 07).
+
+Chiller số 2: Contactor 2K1 dính tiếp điểm chính, cách điện cuộn dây motor giữa 1 và 3 bị ngắn mạch — hiện "OFF" Chiller 2, đang sửa chữa (tồn đọng từ 24/06/2024, xuất hiện xuyên suốt tất cả các báo cáo).
+
+Nhận xét tổng quan
+Đơn vị bảo trì chuyên sâu chính: Cty Konia (chủ yếu) và Cty Vpower (đo rung động Chiller 1, 4).
+
+Phạm vi bảo trì chuyên sâu tập trung vào: đánh ống bình ngưng, kiểm tra/thay sensor, vệ sinh tủ động lực, đo điện trở cách điện, thay phin lọc (ẩm/gas/dầu), thay dầu, đo rung động motor, xử lý hóa chất.
+
+Chiller 2 là thiết bị duy nhất chưa được đưa vào bảo trì chuyên sâu do đang dừng chờ sửa chữa từ tháng 06/2024.
+
+Tháng 09/2026 là giai đoạn bảo trì chuyên sâu tập trung nhất (Chiller 1, 3, 4, 5).

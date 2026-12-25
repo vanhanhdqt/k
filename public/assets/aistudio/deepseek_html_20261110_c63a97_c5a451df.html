@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng kết Báo cáo Quản lý Vận hành - Đội VH Điện Quốc Tế</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0e27;
+            color: #e8eaf6;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .report-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #111633 0%, #0d1230 100%);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow:
+                0 0 0 1px rgba(100, 130, 255, 0.1),
+                0 25px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(100, 130, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(80, 120, 255, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255, 80, 120, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(100, 130, 255, 0.15);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: #9fa8da;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(100, 130, 255, 0.2);
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e8eaf6 0%, #9fa8da 50%, #7986cb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header h2 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7986cb;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-meta span {
+            font-size: 11px;
+            color: #5c6bc0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-meta span::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #5c6bc0;
+            display: inline-block;
+        }
+
+        /* ===== GRID LAYOUT ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: rgba(18, 24, 58, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 18px 20px;
+            border: 1px solid rgba(100, 130, 255, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: rgba(100, 130, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #7986cb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .card-icon.blue { background: rgba(66, 133, 244, 0.15); color: #64b5f6; }
+        .card-icon.green { background: rgba(76, 175, 80, 0.15); color: #81c784; }
+        .card-icon.orange { background: rgba(255, 152, 0, 0.15); color: #ffb74d; }
+        .card-icon.red { background: rgba(244, 67, 54, 0.15); color: #e57373; }
+        .card-icon.purple { background: rgba(156, 39, 176, 0.15); color: #ce93d8; }
+        .card-icon.cyan { background: rgba(0, 188, 212, 0.15); color: #4dd0e1; }
+
+        .big-number {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .big-number .unit {
+            font-size: 14px;
+            font-weight: 500;
+            color: #5c6bc0;
+            margin-left: 4px;
+        }
+
+        .card-label {
+            font-size: 11px;
+            color: #5c6bc0;
+            font-weight: 500;
+        }
+
+        .card-sublabel {
+            font-size: 10px;
+            color: #3f51b5;
+            margin-top: 4px;
+        }
+
+        /* ===== STAT ROW ===== */
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(100, 130, 255, 0.06);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-row .label {
+            font-size: 11px;
+            color: #9fa8da;
+            font-weight: 400;
+        }
+
+        .stat-row .value {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e8eaf6;
+        }
+
+        .stat-row .value.green { color: #81c784; }
+        .stat-row .value.red { color: #e57373; }
+        .stat-row .value.orange { color: #ffb74d; }
+        .stat-row .value.cyan { color: #4dd0e1; }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar-container {
+            margin-top: 8px;
+        }
+
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #5c6bc0;
+            margin-bottom: 4px;
+        }
+
+        .progress-bar-track {
+            height: 6px;
+            background: rgba(100, 130, 255, 0.1);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 1s ease;
+        }
+
+        .progress-bar-fill.green { background: linear-gradient(90deg, #43a047, #66bb6a); }
+        .progress-bar-fill.orange { background: linear-gradient(90deg, #ef6c00, #ffa726); }
+        .progress-bar-fill.red { background: linear-gradient(90deg, #c62828, #ef5350); }
+        .progress-bar-fill.blue { background: linear-gradient(90deg, #1565c0, #42a5f5); }
+
+        /* ===== SECTION DIVIDER ===== */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0 16px 0;
+        }
+
+        .section-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 130, 255, 0.15), transparent);
+        }
+
+        .section-divider .label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #5c6bc0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* ===== TABLE ===== */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .mini-table th {
+            text-align: left;
+            padding: 6px 8px;
+            color: #5c6bc0;
+            font-weight: 600;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(100, 130, 255, 0.1);
+        }
+
+        .mini-table td {
+            padding: 6px 8px;
+            color: #c5cae9;
+            border-bottom: 1px solid rgba(100, 130, 255, 0.04);
+            font-weight: 400;
+        }
+
+        .mini-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mini-table .highlight {
+            color: #e8eaf6;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.green { background: rgba(76, 175, 80, 0.15); color: #81c784; }
+        .badge.red { background: rgba(244, 67, 54, 0.15); color: #e57373; }
+        .badge.orange { background: rgba(255, 152, 0, 0.15); color: #ffb74d; }
+        .badge.blue { background: rgba(66, 133, 244, 0.15); color: #64b5f6; }
+
+        /* ===== FULL WIDTH CARD ===== */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(100, 130, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-left {
+            font-size: 10px;
+            color: #3f51b5;
+            line-height: 1.6;
+        }
+
+        .footer-right {
+            font-size: 10px;
+            color: #3f51b5;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        .footer-right strong {
+            color: #7986cb;
+        }
+
+        /* ===== TAG ===== */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .tag.blue { background: rgba(66, 133, 244, 0.12); color: #64b5f6; }
+        .tag.red { background: rgba(244, 67, 54, 0.12); color: #e57373; }
+        .tag.green { background: rgba(76, 175, 80, 0.12); color: #81c784; }
+        .tag.orange { background: rgba(255, 152, 0, 0.12); color: #ffb74d; }
+
+        /* ===== SPARKLINE ===== */
+        .sparkline-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 32px;
+            margin-top: 8px;
+        }
+
+        .sparkline-bar {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            background: linear-gradient(180deg, #42a5f5, #1565c0);
+            min-height: 4px;
+            transition: height 0.5s ease;
+            opacity: 0.7;
+        }
+
+        .sparkline-bar:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="header-badge">Báo cáo tổng kết</div>
+        <h1>TỔNG KẾT QUẢN LÝ VẬN HÀNH</h1>
+        <h2>ĐỘI VH ĐIỆN QUỐC TẾ — CẢNG HKQT TÂN SƠN NHẤT</h2>
+        <div class="header-meta">
+            <span>Tháng 02/2026 — Tháng 11/2026</span>
+            <span>40 báo cáo tuần</span>
+            <span>Cập nhật: 10/11/2026</span>
+        </div>
+    </div>
+
+    <!-- ===== ROW 1: NHÂN LỰC & SỰ CỐ ===== -->
+    <div class="dashboard-grid">
+
+        <!-- Nhân lực -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Nhân lực</div>
+                <div class="card-icon blue">👥</div>
+            </div>
+            <div class="big-number">34 <span class="unit">người</span></div>
+            <div class="card-label">Hiện tại (giảm 02 so với đầu kỳ)</div>
+            <div style="margin-top: 12px;">
+                <div class="stat-row">
+                    <span class="label">Đầu kỳ (T02/2026)</span>
+                    <span class="value">36</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Biến động giảm</span>
+                    <span class="value red">-02</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Bổ sung (01/9/2026)</span>
+                    <span class="value green">+01</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Đề xuất bổ sung</span>
+                    <span class="value orange">+04</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sự cố -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Sự cố phát sinh</div>
+                <div class="card-icon red">⚠️</div>
+            </div>
+            <div class="big-number">194 <span class="unit">vụ</span></div>
+            <div class="card-label">Tổng số sự cố ghi nhận</div>
+            <div class="progress-bar-container" style="margin-top: 12px;">
+                <div class="progress-bar-label">
+                    <span>Đã khắc phục</span>
+                    <span>163/194 (84%)</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill green" style="width: 84%;"></div>
+                </div>
+            </div>
+            <div class="progress-bar-container" style="margin-top: 8px;">
+                <div class="progress-bar-label">
+                    <span>Chưa khắc phục</span>
+                    <span>31/194 (16%)</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill red" style="width: 16%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bảo trì -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Công tác bảo trì</div>
+                <div class="card-icon green">🔧</div>
+            </div>
+            <div class="big-number">1.100 <span class="unit">bóng đèn</span></div>
+            <div class="card-label">Tổng số bóng đèn thay thế</div>
+            <div style="margin-top: 12px;">
+                <div class="stat-row">
+                    <span class="label">Bảo trì định kỳ</span>
+                    <span class="value green">Đầy đủ</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Bảo trì chuyên sâu</span>
+                    <span class="value">10+ đơn vị</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Kiểm tra MPĐ</span>
+                    <span class="value">~50 lần</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Kiểm tra bơm PCCC</span>
+                    <span class="value">~45 lần</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PCCC -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">An toàn PCCC</div>
+                <div class="card-icon orange">🔥</div>
+            </div>
+            <div class="big-number">11 <span class="unit">vụ</span></div>
+            <div class="card-label">Sự cố báo cháy</div>
+            <div style="margin-top: 12px;">
+                <div class="stat-row">
+                    <span class="label">Báo giả (khách nhấn nhầm)</span>
+                    <span class="value">7 vụ</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Lỗi kỹ thuật</span>
+                    <span class="value orange">3 vụ</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Cháy thật (18/08/2026)</span>
+                    <span class="value red">1 vụ</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Xử lý kịp thời</span>
+                    <span class="value green">100%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SECTION DIVIDER ===== -->
+    <div class="section-divider">
+        <div class="line"></div>
+        <div class="label">Chi tiết theo hệ thống</div>
+        <div class="line"></div>
+    </div>
+
+    <!-- ===== ROW 2: HỆ THỐNG ===== -->
+    <div class="dashboard-grid">
+
+        <!-- Điện nguồn -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Hệ thống điện nguồn</div>
+                <div class="card-icon blue">⚡</div>
+            </div>
+            <div class="stat-row">
+                <span class="label">Máy phát điện</span>
+                <span class="value">04 máy (G1-G4)</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Sự cố MPĐ G3 (hư AVR)</span>
+                <span class="badge red">Chưa xong</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Tủ UPS/STS</span>
+                <span class="value">12+ tủ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Thay bình ắc quy</span>
+                <span class="value">~150 bình</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Sự cố nguồn lưới</span>
+                <span class="value orange">08 vụ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Máy biến áp</span>
+                <span class="value">07 MBA (T2-T7)</span>
+            </div>
+        </div>
+
+        <!-- HVAC -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Hệ thống HVAC</div>
+                <div class="card-icon cyan">❄️</div>
+            </div>
+            <div class="stat-row">
+                <span class="label">Chiller hoạt động</span>
+                <span class="value">04/05 (C2 OFF)</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Chiller 2 (từ 24/06/2024)</span>
+                <span class="badge red">Chưa xong</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">AHU/PAU/FCU bảo trì</span>
+                <span class="value">~100 units</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Thay dây curoa</span>
+                <span class="value">~30 lần</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Sự cố tràn máng FCU</span>
+                <span class="value orange">~15 vụ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Tháp giải nhiệt (TGN)</span>
+                <span class="value">05 TGN</span>
+            </div>
+        </div>
+
+        <!-- Thang máy -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Thang máy / Thang cuốn</div>
+                <div class="card-icon purple">🛗</div>
+            </div>
+            <div class="stat-row">
+                <span class="label">Tổng sự cố</span>
+                <span class="value">~52 vụ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Đã khắc phục</span>
+                <span class="value green">~47 vụ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Chưa khắc phục</span>
+                <span class="value red">~05 vụ</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Đang dừng hoạt động</span>
+                <span class="badge red">ESN-2G22, G93, MSN-3261, MSN-2197, MSN-293, EVN-192</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Đơn vị bảo trì</span>
+                <span class="value">Unico</span>
+            </div>
+        </div>
+
+        <!-- Cấp nước & PCCC -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Cấp nước & PCCC</div>
+                <div class="card-icon green">💧</div>
+            </div>
+            <div class="stat-row">
+                <span class="label">Bơm chữa cháy kiểm tra</span>
+                <span class="value">~45 lần</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Bơm hóa chất CIP</span>
+                <span class="value orange">02 bơm lỗi</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">CIP 4-2 (từ 21/05/2026)</span>
+                <span class="badge red">Chưa xong</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Lấy mẫu nước thải</span>
+                <span class="value">~30 lần</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Tổng lượng nước thải</span>
+                <span class="value">~400m³</span>
+            </div>
+            <div class="stat-row">
+                <span class="label">Hệ thống thu nước TGN</span>
+                <span class="badge green">Hoàn thành</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SECTION DIVIDER ===== -->
+    <div class="section-divider">
+        <div class="line"></div>
+        <div class="label">Sự cố tồn đọng & Đề xuất</div>
+        <div class="line"></div>
+    </div>
+
+    <!-- ===== ROW 3: TỒN ĐỌNG & ĐỀ XUẤT ===== -->
+    <div class="dashboard-grid">
+
+        <!-- Tồn đọng nghiêm trọng -->
+        <div class="card full-width" style="grid-column: span 2;">
+            <div class="card-header">
+                <div class="card-title">Sự cố tồn đọng nghiêm trọng (chưa khắc phục)</div>
+                <div class="card-icon red">🚨</div>
+            </div>
+            <table class="mini-table">
+                <thead>
+                    <tr>
+                        <th>Sự cố</th>
+                        <th>Phát hiện</th>
+                        <th>Hệ thống</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight">Chiller số 2 (contactor dính, ngắn mạch)</td>
+                        <td>24/06/2024</td>
+                        <td>HVAC</td>
+                        <td><span class="badge red">OFF — Chờ sửa</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Máy phát điện G3 (hư bộ AVR)</td>
+                        <td>04/08/2026</td>
+                        <td>Điện</td>
+                        <td><span class="badge red">Chờ vật tư</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Thang ESN-2G22, ESN-G93 (dừng đột ngột)</td>
+                        <td>06/07/2026</td>
+                        <td>Thang máy</td>
+                        <td><span class="badge red">Chờ sửa</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Thang MSN-3261 (trượt tay vịn)</td>
+                        <td>15/08/2026</td>
+                        <td>Thang máy</td>
+                        <td><span class="badge red">Tạm dừng</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Thang MSN-2197 (kêu cảnh báo ngược chiều)</td>
+                        <td>20/08/2026</td>
+                        <td>Thang máy</td>
+                        <td><span class="badge red">Dừng HĐ</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Bơm hóa chất CIP 4-2 (không lên hóa chất)</td>
+                        <td>21/05/2026</td>
+                        <td>Cấp nước</td>
+                        <td><span class="badge red">Chờ thay</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">AHU-C-05, C-06 mất kết nối BMS</td>
+                        <td>12/05/2026</td>
+                        <td>BMS</td>
+                        <td><span class="badge red">Chờ vật tư</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Thang MSN-293 (lỗi số 9)</td>
+                        <td>18/10/2026</td>
+                        <td>Thang máy</td>
+                        <td><span class="badge red">Chờ vật tư</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Thang EVN-192 (hư đèn báo chiều)</td>
+                        <td>20/10/2026</td>
+                        <td>Thang máy</td>
+                        <td><span class="badge red">Chờ vật tư</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Đèn CIP 1.4.7, CIP Rose 1.7.8 (nhảy CB)</td>
+                        <td>02/04/2024</td>
+                        <td>Điện</td>
+                        <td><span class="badge orange">Chờ vật tư</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Đề xuất -->
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-header">
+                <div class="card-title">Đề xuất & Kiến nghị</div>
+                <div class="card-icon orange">📋</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <div style="font-size: 11px; font-weight: 700; color: #ffb74d; margin-bottom: 8px;">1. Bổ sung nhân sự (04 người)</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="tag orange">01 Trực VH BMS</span>
+                    <span class="tag orange">01 Trực VH Máy phát</span>
+                    <span class="tag orange">02 Trực VH Điện tầng</span>
+                </div>
+                <div style="font-size: 10px; color: #5c6bc0; margin-top: 6px;">Lý do: Biến động nhân sự giảm 02 người, đảm bảo trực vận hành liên tục</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <div style="font-size: 11px; font-weight: 700; color: #ffb74d; margin-bottom: 8px;">2. Vật tư & sửa chữa</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="tag blue">Hoàn tất hợp đồng hóa chất Chiller</span>
+                    <span class="tag blue">Sửa chữa Chiller số 2</span>
+                    <span class="tag blue">Thay bộ AVR máy phát G3</span>
+                    <span class="tag blue">Sửa chữa thang máy tồn đọng</span>
+                    <span class="tag blue">Cung cấp vật tư thay thế</span>
+                </div>
+            </div>
+
+            <div>
+                <div style="font-size: 11px; font-weight: 700; color: #ffb74d; margin-bottom: 8px;">3. Ưu tiên xử lý</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="tag red">Chiller 2 (từ 2024)</span>
+                    <span class="tag red">MPĐ G3 (từ 08/2026)</span>
+                    <span class="tag red">Thang ESN-2G22, G93</span>
+                    <span class="tag red">Bơm CIP 4-2</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <div class="footer-left">
+            <strong style="color: #7986cb;">Nguồn dữ liệu:</strong> 40 báo cáo tuần & sổ nhật ký điện tử<br>
+            Đội VH Điện Quốc Tế — Trung tâm Khai thác ga Tân Sơn Nhất
+        </div>
+        <div class="footer-right">
+            <strong>Người tổng hợp:</strong> Hệ thống tổng hợp dữ liệu<br>
+            <strong>Ngày tổng hợp:</strong> 10/11/2026
+        </div>
+    </div>
+
+</div>
+
+</

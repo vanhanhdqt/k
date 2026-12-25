@@ -1,0 +1,6 @@
+{
+  "name": "Quản Lý Vận Hành Kỹ Thuật - Đội VH Điện QT",
+  "description": "Hệ thống quản lý báo cáo tuần/tháng, nhật ký vận hành, sự cố, tồn đọng xuyên kỳ, thông số Chiller và công văn chỉ đạo - Đội Vận hành Điện Quốc tế TSN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

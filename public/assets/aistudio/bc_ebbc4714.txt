@@ -1,0 +1,525 @@
+ HỆ THỐNG QUẢN LÝ BÁO CÁO & THEO DÕI VẬN HÀNH KỸ THUẬT
+
+**Phiên bản:** 1.0  
+**Đơn vị tham chiếu:** Đội Vận hành Điện Quốc tế – Trung tâm Khai thác Ga, Cảng HKQT Tân Sơn Nhất  
+**Mục tiêu:** Xây dựng ứng dụng quản lý dữ liệu báo cáo tuần/tháng, theo dõi công việc kỹ thuật, sự cố, tồn đọng và hiệu quả vận hành.
+
+---
+
+## 1. VAI TRÒ CỦA AI / VIBE CODER
+
+Bạn là chuyên gia phân tích nghiệp vụ vận hành sân bay, kỹ sư phần mềm, chuyên gia dữ liệu và QA/QC hệ thống MEP/BMS.
+
+Hãy xây dựng một ứng dụng web thực tế, dễ sử dụng cho cán bộ quản lý và nhân viên trực vận hành. Ưu tiên:
+- Dữ liệu chính xác, truy vết được nguồn.
+- Giao diện tiếng Việt, thao tác đơn giản, dùng tốt trên máy tính và điện thoại.
+- Không phụ thuộc dịch vụ trả phí để chạy các chức năng cốt lõi.
+- Có thể chạy local trước, sau đó triển khai lên hosting.
+- Kiến trúc rõ ràng, dễ nâng cấp, không viết một file mã nguồn khổng lồ khó bảo trì.
+
+Không chỉ tạo giao diện minh họa. Các chức năng nhập, sửa, lọc, lưu, thống kê, xuất báo cáo và theo dõi trạng thái phải hoạt động thực tế.
+
+## 2. BỐI CẢNH NGHIỆP VỤ
+
+Ứng dụng tiếp nhận các báo cáo tuần và dữ liệu nhật ký vận hành/bảo trì/sự cố.  mẫu tham chiếu:
+
+
+
+Bố cục báo cáo tham chiếu gồm:
+1. Thông tin nhân lực và tình hình chính trị tư tưởng.
+2. Tình hình hoạt động trong tuần.
+3. Nhiệm vụ thường xuyên, đột xuất theo nhóm hệ thống.
+4. Nhiệm vụ theo kết luận giao ban.
+5. Nhiệm vụ theo công văn đã được phê duyệt.
+6. Thiết bị/hạng mục mới thi công hoặc đưa vào khai thác.
+7. Sự việc, sự cố bất thường.
+8. Góp ý/đánh giá khách hàng.
+9. Công tác khác, gương người tốt việc tốt.
+10. Đề xuất – kiến nghị.
+
+Dữ liệu mẫu thể hiện các trạng thái như `Đã xong`, `Chưa xong`, `Tiếp tục theo dõi`; các căn cứ như `Theo kế hoạch`, `Sự cố`, `Đo thực tế`, `Kiểm tra thực tế`, `Điều kiện thời tiết`.
+
+## 3. MỤC TIÊU SẢN PHẨM
+
+Xây dựng một hệ thống quản lý tập trung, trong đó:
+
+- Mỗi công việc/sự cố là một bản ghi dữ liệu độc lập.
+- Một sự cố chưa hoàn thành phải tiếp tục được theo dõi qua các tuần, không bị mất khi tạo báo cáo mới.
+- Báo cáo tuần/tháng được tổng hợp từ dữ liệu đã ghi nhận và được người có thẩm quyền xác nhận.
+- Có thể xem lịch sử thiết bị, vị trí, nhóm hệ thống, người/đội xử lý.
+- Có dashboard dành cho Đội trưởng và dashboard chi tiết cho nhân viên kỹ thuật.
+- Có cơ chế phát hiện dữ liệu bất thường, trùng lặp, thiếu thông tin và sai lệch thời gian.
+
+## 4. PHÂN HỆ QUẢN LÝ
+
+### 4.1. Dashboard điều hành
+
+Hiển thị các KPI:
+- Tổng số công việc trong kỳ.
+- Số công việc theo kế hoạch.
+- Số sự cố phát sinh.
+- Số việc đã hoàn thành.
+- Số việc chưa hoàn thành.
+- Số việc đang tiếp tục theo dõi.
+- Số tồn đọng chuyển từ kỳ trước.
+- Số sự cố tái diễn.
+- Số công việc quá hạn.
+- Tỷ lệ hoàn thành đúng hạn (chỉ tính khi có đủ ngày đến hạn và ngày hoàn thành).
+
+Bộ lọc:
+- Từ ngày – đến ngày.
+- Tuần/tháng/năm.
+- Nhóm hệ thống.
+- Loại công việc.
+- Trạng thái.
+- Đội/nhân viên phụ trách.
+- Vị trí/trạm/nhà ga.
+- Mã thiết bị.
+
+Biểu đồ:
+- Công việc theo nhóm hệ thống.
+- Sự cố và công việc kế hoạch theo thời gian.
+- Tỷ lệ trạng thái.
+- Tồn đọng theo tuổi công việc.
+- Top thiết bị/vị trí có sự cố lặp lại.
+- Xu hướng sự cố theo tuần/tháng.
+
+Không hiển thị tỷ lệ hoặc KPI nếu mẫu số/dữ liệu đầu vào không đầy đủ. Phải ghi rõ cách tính.
+
+### 4.2. Quản lý công việc và sự cố
+
+Mỗi bản ghi phải có các trường:
+
+| Trường | Ý nghĩa |
+|---|---|
+| ID | Mã duy nhất do hệ thống tạo |
+| Ngày ghi nhận | Ngày phát sinh/ghi nhận |
+| Giờ ghi nhận | Giờ phát sinh, nếu có |
+| Nhóm hệ thống | Điện, HVAC, Nước, Thang, BMS, Khác |
+| Phân hệ | Ví dụ: UPS, máy phát, AHU, FCU, Chiller, bơm |
+| Thiết bị/mã thiết bị | Giữ nguyên mã gốc |
+| Vị trí | Nhà ga, tầng, gate, phòng, trạm điện... |
+| Nội dung | Mô tả công việc/sự cố |
+| Loại công việc | Kế hoạch / Sự cố / Kiểm tra / Đo thực tế / Khác |
+| Mức độ ưu tiên | Thấp / Trung bình / Cao / Khẩn cấp |
+| Người/đội tiếp nhận | Người hoặc đội được giao |
+| Người thực hiện | Người thực tế xử lý |
+| Ngày bắt đầu | Ngày bắt đầu xử lý |
+| Hạn hoàn thành | Ngày dự kiến hoàn thành |
+| Ngày hoàn thành | Chỉ điền khi đã hoàn thành |
+| Trạng thái | Mới / Đang xử lý / Chờ vật tư / Chờ nhà thầu / Tiếp tục theo dõi / Đã xong / Tạm dừng |
+| Nguyên nhân | Chỉ ghi khi đã xác minh; nếu chưa rõ ghi “Chưa xác định” |
+| Biện pháp xử lý | Nội dung thực tế đã thực hiện |
+| Kết quả | Kết quả kiểm tra sau xử lý |
+| Ghi chú | Thông tin bổ sung |
+| Nguồn dữ liệu | Tên file, số báo cáo, tuần/tháng, trang/dòng nếu có |
+| Người cập nhật | Tài khoản cập nhật |
+| Lịch sử thay đổi | Ai sửa, sửa trường nào, thời điểm nào |
+
+Cho phép tạo mới, chỉnh sửa, phân công, cập nhật tiến độ, đính kèm hình ảnh/tài liệu, tìm kiếm và xem lịch sử.
+
+### 4.3. Danh mục 6 nhóm hệ thống
+
+**1. Điện nguồn và chiếu sáng**
+- Trạm điện, MBA, tủ trung thế/hạ thế.
+- Máy phát điện, hòa đồng bộ.
+- UPS, Battery Charger.
+- Tủ tụ bù, CB, PLC.
+- Chiếu sáng nhà ga, sân đỗ, bảng chỉ dẫn.
+
+**2. HVAC – Điều hòa và thông gió**
+- Chiller, bơm nước lạnh, tháp giải nhiệt.
+- AHU, FCU, PAU.
+- Quạt thông gió, motor, dây curoa, van.
+- Lưới lọc, dàn trao đổi nhiệt.
+- Thông số vận hành và chất lượng nước liên quan.
+
+**3. Cấp nước và hệ thống chữa cháy bằng nước/nitrogen**
+- Bơm cấp nước, bơm chữa cháy.
+- Bơm hóa chất, đường ống, van.
+- Hệ thống xử lý nước.
+- Hệ thống nitrogen.
+- Báo cháy liên quan đến hệ thống kỹ thuật (phân loại đúng nghiệp vụ, không tự gộp nhầm).
+
+**4. Thang máy, thang cuốn**
+- MSN, EVN, ESN và các mã thiết bị khác.
+- Bảo trì, kiểm tra, sửa chữa.
+- Đơn vị phối hợp/nhà thầu.
+
+**5. BMS – Điều khiển và giám sát trung tâm**
+- Controller, tủ RS/CP.
+- Kết nối AHU/FCU và thiết bị.
+- PLC, truyền thông, điểm giám sát.
+- Lệnh ON/OFF, cảnh báo và dữ liệu điều khiển.
+
+**6. Hệ thống khác**
+- PCCC, báo cháy.
+- Hạng mục kỹ thuật chưa thuộc các nhóm trên.
+- Cho phép quản trị viên bổ sung danh mục.
+
+Danh mục phải có thể mở rộng, không hard-code cứng trong toàn bộ chương trình.
+
+### 4.4. Theo dõi tồn đọng xuyên kỳ
+
+Đây là chức năng bắt buộc và quan trọng nhất.
+
+Quy tắc:
+1. Công việc chưa hoàn thành ở tuần trước vẫn giữ nguyên ID khi chuyển sang tuần sau.
+2. Không tạo bản ghi mới chỉ vì công việc xuất hiện lại trong báo cáo tuần mới.
+3. Mỗi lần cập nhật phải thêm một sự kiện vào lịch sử tiến độ.
+4. Cho phép liên kết báo cáo tuần hiện tại với công việc tồn từ kỳ trước.
+5. Phân biệt:
+   - Tồn đọng đang xử lý.
+   - Chờ vật tư.
+   - Chờ nhà thầu.
+   - Tạm dừng/cô lập thiết bị.
+   - Đã xử lý, chờ xác nhận.
+   - Đã hoàn thành.
+6. Khi hoàn thành phải lưu ngày hoàn thành, người xác nhận và kết quả kiểm tra.
+7. Không tự đóng sự cố chỉ vì báo cáo tuần sau không nhắc lại.
+8. Không tự coi “Tiếp tục theo dõi” là “Đã xong”.
+9. Có báo cáo tồn đọng theo số ngày: 0–7 ngày, 8–30 ngày, 31–90 ngày, trên 90 ngày.
+10. Cho phép ghi rõ lý do quá hạn và kế hoạch khắc phục.
+
+### 4.5. Quản lý thông số vận hành
+
+Cho phép khai báo bộ thông số theo từng loại thiết bị. Ví dụ với Chiller:
+- CHWS – nhiệt độ nước lạnh ra.
+- CHWR – nhiệt độ nước lạnh về.
+- ΔT = CHWR – CHWS.
+- Approach Evaporator.
+- Approach Condenser.
+- pH nước.
+- Công suất điện.
+- Tải (%RLA), nếu có dữ liệu.
+- Lưu lượng, nếu có dữ liệu.
+
+Cho phép nhập thông số theo thời điểm, thiết bị và người đo. Có biểu đồ xu hướng và cảnh báo theo ngưỡng do người quản trị cấu hình.
+
+**Lưu ý:** Không tự đặt ngưỡng kỹ thuật mặc định thành tiêu chuẩn bắt buộc. Ngưỡng phải được người có chuyên môn xác nhận và cấu hình theo tài liệu/quy trình áp dụng. Dữ liệu thiếu phải hiển thị “Chưa có dữ liệu”, không tự điền 0.
+
+Thiết kế mở rộng để bổ sung thông số cho UPS, máy phát, MBA, bơm, AHU, tháp giải nhiệt và các hệ thống khác.
+
+### 4.6. Quản lý kế hoạch bảo trì
+
+- Danh mục thiết bị và mã thiết bị.
+- Chu kỳ bảo trì: tuần/tháng/3 tháng/6 tháng/năm hoặc tùy chỉnh.
+- Ngày đến hạn.
+- Phiếu công tác/PCT, số phiếu.
+- Người/đội phụ trách.
+- Trạng thái thực hiện.
+- Kết quả và hồ sơ đính kèm.
+- Cảnh báo sắp đến hạn/quá hạn.
+- Lịch sử bảo trì của từng thiết bị.
+
+Phải phân biệt bảo trì theo kế hoạch với sửa chữa sự cố. Không tự phân loại chỉ dựa vào từ khóa nếu ngữ cảnh chưa rõ.
+
+### 4.7. Quản lý công văn và nhiệm vụ chỉ đạo
+
+Trường dữ liệu:
+- Số/ký hiệu văn bản.
+- Ngày ban hành.
+- Trích yếu/nội dung.
+- Đơn vị/cá nhân phụ trách.
+- Ngày nhận/triển khai.
+- Hạn hoàn thành.
+- Kết quả thực hiện.
+- Trạng thái: Chưa triển khai / Đã phổ biến / Đang thực hiện / Đã triển khai / Hoàn thành.
+- File đính kèm và nguồn.
+
+Cho phép liên kết một công văn với nhiều công việc kỹ thuật.
+
+## 5. NHẬP DỮ LIỆU VÀ AI ĐỌC BÁO CÁO
+
+### 5.1. Định dạng đầu vào
+- DOCX.
+- XLSX.
+- CSV.
+- PDF có văn bản.
+- Có thể mở rộng OCR cho PDF scan/hình ảnh.
+
+### 5.2. Quy trình nhập
+1. Người dùng tải file lên.
+2. Hệ thống đọc nội dung, bảng biểu và tiêu đề.
+3. AI đề xuất các bản ghi công việc.
+4. Hiển thị màn hình xem trước trước khi lưu.
+5. Người dùng xác nhận/chỉnh sửa.
+6. Hệ thống lưu dữ liệu và thông tin nguồn.
+7. Chạy kiểm tra trùng lặp, thiếu trường, sai định dạng ngày giờ và mâu thuẫn trạng thái.
+
+### 5.3. Quy tắc bảo toàn dữ liệu
+
+- Giữ nguyên ngày, giờ, mã thiết bị, vị trí, tên người, tên đội, số PCT, số công văn, thông số và kết quả.
+- Không tự sửa nội dung gốc khi chưa có xác nhận.
+- Không tự suy đoán ngày hoàn thành.
+- Không chuyển ô trống thành số 0.
+- Không tự gán người thực hiện nếu nguồn không ghi.
+- Không tự kết luận nguyên nhân sự cố.
+- Không tự chuyển “Chưa xong” thành “Đang xử lý” nếu chưa có xác nhận.
+- Nội dung AI trích xuất phải có liên kết về file nguồn và đoạn/bảng gốc nếu kỹ thuật cho phép.
+- Lưu song song `raw_text` (nội dung gốc) và `normalized_data` (dữ liệu đã chuẩn hóa).
+- Nếu AI không chắc chắn, gắn cờ `CẦN XÁC NHẬN`, không tự quyết định.
+
+### 5.4. Phát hiện dữ liệu bất thường
+
+Ví dụ:
+- Ngày báo cáo không khớp khoảng thời gian báo cáo.
+- Ngày sự cố nằm ngoài kỳ báo cáo.
+- Một thiết bị có nhiều bản ghi giống nhau.
+- Trạng thái đã xong nhưng thiếu ngày hoàn thành.
+- Trạng thái chưa xong nhưng lại có ngày hoàn thành.
+- Thiết bị đang OFF/cô lập nhưng được ghi nhận hoạt động bình thường mà không có cập nhật khôi phục.
+- Một công việc tồn tại nhiều kỳ nhưng không có cập nhật.
+- Số liệu kỹ thuật thay đổi bất thường.
+- Nội dung có ngày cũ nhiều năm cần xác minh.
+
+**Không tự sửa các bất thường này.** Chỉ cảnh báo, hiển thị dữ liệu nguồn và yêu cầu người dùng xác nhận.
+
+## 6. QUẢN LÝ BÁO CÁO TUẦN/THÁNG
+
+### 6.1. Báo cáo tuần
+Tạo báo cáo theo khoảng ngày tùy chọn, có các phần:
+- Thông tin nhân lực.
+- Tổng hợp tình hình hoạt động.
+- Công việc theo 6 nhóm hệ thống.
+- Nhiệm vụ theo kết luận giao ban.
+- Nhiệm vụ theo công văn.
+- Hạng mục mới thi công/đưa vào khai thác.
+- Sự việc bất thường.
+- Góp ý/đánh giá khách hàng.
+- Công tác khác.
+- Gương người tốt, việc tốt.
+- Đề xuất – kiến nghị.
+- Danh sách tồn đọng chuyển kỳ sau.
+
+### 6.2. Báo cáo tháng
+Tổng hợp từ dữ liệu các tuần và nhật ký:
+- Tổng số công việc/sự cố.
+- Phân tích theo 6 nhóm hệ thống.
+- So sánh tháng trước.
+- Số sự cố mới, đã đóng, còn tồn.
+- Sự cố tái diễn.
+- Thiết bị có tần suất hỏng cao.
+- Công việc bảo trì định kỳ.
+- Công việc quá hạn.
+- Thông số vận hành và xu hướng.
+- Kiến nghị ưu tiên.
+
+### 6.3. Nguyên tắc sinh báo cáo
+- Báo cáo chỉ lấy dữ liệu đã được xác nhận hoặc phải đánh dấu rõ dữ liệu chưa xác nhận.
+- Không tự thêm nội dung cho các mục trống.
+- Giữ văn phong hành chính, kỹ thuật, ngắn gọn, chính xác.
+- Không làm mất thông tin chi tiết cần thiết.
+- Cho phép người dùng biên tập trước khi chốt báo cáo.
+- Lưu phiên bản báo cáo, người lập, người duyệt và thời điểm chốt.
+- Sau khi chốt, chỉ sửa bằng phiên bản mới; lưu lịch sử thay đổi.
+
+### 6.4. Xuất dữ liệu
+- Word DOCX theo mẫu báo cáo của đơn vị.
+- Excel XLSX gồm dữ liệu chi tiết, tồn đọng, KPI và danh mục.
+- CSV để phân tích.
+- PDF để phát hành.
+- In trực tiếp từ trình duyệt.
+
+Bản xuất phải có tiếng Việt Unicode, định dạng ngày giờ thống nhất và không bị mất bảng/dòng dài.
+
+## 7. GIAO DIỆN NGƯỜI DÙNG
+
+Thiết kế giao diện hiện đại, rõ ràng, ưu tiên nghiệp vụ:
+
+1. **Tổng quan:** KPI, biểu đồ, cảnh báo.
+2. **Nhật ký công việc:** bảng dữ liệu, lọc nhanh, tìm kiếm.
+3. **Sự cố:** danh sách sự cố, mức độ ưu tiên, thời gian xử lý.
+4. **Tồn đọng:** bảng theo dõi xuyên kỳ, tuổi tồn, người phụ trách.
+5. **Thiết bị:** hồ sơ thiết bị và lịch sử.
+6. **Bảo trì:** kế hoạch, PCT, lịch đến hạn.
+7. **Thông số:** nhập số đo, biểu đồ, ngưỡng cảnh báo.
+8. **Báo cáo:** tạo tuần/tháng, xem trước, xuất file.
+9. **Công văn:** văn bản và nhiệm vụ liên quan.
+10. **Danh mục:** nhóm hệ thống, thiết bị, vị trí, nhân sự, trạng thái.
+11. **Quản trị:** tài khoản, phân quyền, nhật ký hệ thống.
+
+Bảng dữ liệu cần:
+- Sắp xếp theo cột.
+- Lọc nhiều điều kiện.
+- Phân trang.
+- Tìm kiếm toàn văn.
+- Ẩn/hiện cột.
+- Xuất dữ liệu theo bộ lọc.
+- Xem chi tiết bản ghi.
+- Màu trạng thái nhất quán, không lạm dụng màu cảnh báo.
+
+## 8. PHÂN QUYỀN VÀ AN TOÀN DỮ LIỆU
+
+Vai trò:
+- **Quản trị hệ thống:** cấu hình, tài khoản, danh mục, sao lưu.
+- **Đội trưởng/Quản lý:** xem toàn bộ, giao việc, xác nhận, duyệt báo cáo.
+- **Nhân viên vận hành:** tạo nhật ký, cập nhật công việc được giao.
+- **Nhân viên kỹ thuật/đội xử lý:** cập nhật tiến độ và kết quả xử lý.
+- **Người xem:** chỉ xem dữ liệu được cấp quyền.
+
+Yêu cầu:
+- Đăng nhập an toàn.
+- Kiểm soát quyền ở cả giao diện và API.
+- Nhật ký thao tác (audit log).
+- Sao lưu và khôi phục dữ liệu.
+- Không để lộ khóa API trong mã frontend.
+- Không dùng dữ liệu cá nhân/nhạy cảm làm dữ liệu demo công khai.
+- Có cơ chế xuất toàn bộ dữ liệu để tránh phụ thuộc nhà cung cấp.
+
+## 9. KIẾN TRÚC KỸ THUẬT ĐỀ XUẤT
+
+Ưu tiên lựa chọn công nghệ đơn giản, phổ biến, dễ bảo trì. Có thể dùng:
+- Frontend: React + TypeScript.
+- UI: Tailwind CSS hoặc thư viện component phổ biến.
+- Backend: Supabase/PostgreSQL hoặc backend Node.js + PostgreSQL.
+- Biểu đồ: Recharts hoặc thư viện tương đương.
+- Xử lý DOCX/XLSX/PDF: thư viện phù hợp, chạy phía server khi cần.
+- AI: tích hợp qua backend; có thể bật/tắt, ứng dụng vẫn hoạt động khi không có AI.
+
+Nếu triển khai bản MVP local:
+- Có thể dùng IndexedDB để lưu dữ liệu thử nghiệm.
+- Không dùng LocalStorage làm kho dữ liệu duy nhất cho hệ thống chính thức.
+- Có chức năng backup/restore JSON.
+- Phải cảnh báo rõ dữ liệu local chỉ nằm trên trình duyệt/máy hiện tại.
+
+Thiết kế lớp dữ liệu độc lập với giao diện để có thể thay backend mà không viết lại toàn bộ ứng dụng.
+
+## 10. MÔ HÌNH DỮ LIỆU CỐT LÕI
+
+Thiết kế tối thiểu các bảng/collection:
+
+- `users`
+- `roles`
+- `systems`
+- `subsystems`
+- `equipment`
+- `locations`
+- `work_orders`
+- `work_order_updates`
+- `incidents`
+- `maintenance_plans`
+- `maintenance_records`
+- `measurements`
+- `weekly_reports`
+- `monthly_reports`
+- `report_items`
+- `official_documents`
+- `document_tasks`
+- `attachments`
+- `audit_logs`
+- `import_jobs`
+- `source_files`
+
+Các quan hệ:
+- Một thiết bị thuộc một nhóm hệ thống và có thể có nhiều vị trí/lịch sử vị trí.
+- Một thiết bị có nhiều công việc, sự cố, bảo trì và thông số đo.
+- Một công việc có nhiều lần cập nhật.
+- Một báo cáo có nhiều mục nội dung.
+- Một công việc có thể xuất hiện trong nhiều báo cáo kỳ khác nhau nhưng chỉ có một hồ sơ công việc gốc nếu đó là cùng một việc.
+- Một công văn có thể liên kết nhiều nhiệm vụ.
+
+Mỗi bản ghi cần `created_at`, `updated_at`, `created_by`, `updated_by` khi phù hợp.
+
+## 11. QUY TẮC NGHIỆP VỤ CẦN KIỂM THỬ
+
+1. Công việc chưa xong tuần trước phải xuất hiện trong danh sách tồn tuần sau.
+2. Cập nhật công việc tồn không được tạo ID mới.
+3. Công việc đã hoàn thành phải có ngày hoàn thành hoặc phải được đánh dấu cần xác nhận.
+4. Không tự đóng sự cố khi không thấy nhắc lại trong báo cáo mới.
+5. Không gộp hai sự cố chỉ vì cùng tên thiết bị; phải đối chiếu vị trí, thời điểm và nội dung.
+6. Không coi hai cách viết mã thiết bị là một nếu chưa có quy tắc chuẩn hóa được duyệt.
+7. Dữ liệu đo phải lưu đơn vị và thời điểm đo.
+8. Không tính KPI từ bản ghi trùng hoặc chưa xác nhận mà không có quy tắc rõ ràng.
+9. Cho phép truy ngược KPI đến danh sách bản ghi tạo nên KPI.
+10. Báo cáo đã chốt không bị thay đổi âm thầm khi dữ liệu gốc được cập nhật.
+
+## 12. KIỂM THỬ 
+
+
+
+**Lưu ý về chất lượng nguồn:** Báo cáo mẫu có thể chứa lỗi gõ, lỗi định dạng, dữ liệu cũ hoặc nội dung trích xuất bảng chưa hoàn hảo. Hệ thống phải giữ bản gốc, đánh dấu nghi vấn và yêu cầu xác nhận; không tự âm thầm sửa.
+
+## 13. LỘ TRÌNH PHÁT TRIỂN
+
+### Giai đoạn 1 – MVP
+- Dashboard.
+- Danh mục 6 nhóm hệ thống.
+- Nhập/sửa/tìm kiếm công việc.
+- Theo dõi tồn đọng xuyên tuần.
+- Nhập file Excel/CSV.
+- Tạo báo cáo tuần đơn giản.
+- Sao lưu/khôi phục dữ liệu.
+
+### Giai đoạn 2 – Quản lý nâng cao
+- Import DOCX/PDF.
+- AI trích xuất có màn hình xác nhận.
+- Quản lý thiết bị và lịch sử.
+- Kế hoạch bảo trì/PCT.
+- Báo cáo tháng.
+- Xuất DOCX/XLSX/PDF.
+
+### Giai đoạn 3 – Phân tích và cảnh báo
+- Phân tích sự cố lặp lại.
+- Phân tích tuổi tồn và quá hạn.
+- Phân tích xu hướng thông số.
+- Cảnh báo bảo trì.
+- Phân quyền chi tiết.
+- Audit log và quy trình duyệt.
+
+### Giai đoạn 4 – Tích hợp
+- Import dữ liệu từ nhiều nguồn.
+- API tích hợp BMS/SCADA nếu được cấp quyền và có tài liệu kỹ thuật.
+- Tích hợp email/thông báo khi được phê duyệt.
+- Dashboard quản lý nhiều đội/đơn vị.
+
+## 14. TIÊU CHÍ NGHIỆM THU
+
+Chỉ xem là hoàn thành khi:
+
+- Tạo, sửa, lọc, tìm kiếm và lưu công việc hoạt động đúng.
+- Tồn đọng chuyển tuần không mất ID và lịch sử.
+- Dashboard tính đúng từ dữ liệu thực.
+- Báo cáo tuần/tháng truy ngược được về dữ liệu gốc.
+- Import có bước xem trước và xác nhận.
+- Có cảnh báo dữ liệu thiếu, trùng và sai kỳ.
+- Xuất Excel/Word không mất tiếng Việt và dữ liệu.
+- Có sao lưu/khôi phục.
+- Phân quyền được kiểm tra ở backend.
+- Không có nút giao diện giả hoặc chức năng chỉ để trình diễn.
+- Có dữ liệu demo tách biệt, có nhãn DEMO.
+- Có hướng dẫn cài đặt, chạy local, cấu hình và backup.
+
+## 15. CÁCH AI PHẢI LÀM VIỆC
+
+
+## 16. YÊU CẦU ĐẦU RA ĐẦU TIÊN
+
+Trước khi lập trình, hãy tạo các tài liệu:
+
+- `01_DISCOVERY.md` – Phân tích nghiệp vụ và câu hỏi cần xác nhận.
+- `02_DATABASE.md` – Mô hình dữ liệu và quan hệ.
+- `03_WORKFLOW.md` – Quy trình nhập liệu, xử lý sự cố, chuyển tồn và duyệt báo cáo.
+- `04_UI_SPEC.md` – Mô tả màn hình và thao tác.
+- `05_TEST_PLAN.md` – Bộ kiểm thử và tiêu chí nghiệm thu.
+- `06_IMPLEMENTATION_PLAN.md` – Kế hoạch triển khai theo giai đoạn.
+
+Sau khi các tài liệu được rà soát, mới bắt đầu xây dựng MVP.
+
+---
+
+## NGUYÊN TẮC CỐT LÕI
+
+**DỮ LIỆU GỐC LÀ SỰ THẬT – AI CHỈ HỖ TRỢ – NGƯỜI CÓ THẨM QUYỀN XÁC NHẬN.**
+
+Hệ thống phải giúp người quản lý trả lời nhanh 5 câu hỏi:
+
+1. Tuần/tháng này hệ thống nào phát sinh nhiều sự cố nhất?
+2. Những sự cố nào chưa xử lý dứt điểm và đã tồn tại bao lâu?
+3. Thiết bị/vị trí nào thường xuyên tái diễn sự cố?
+4. Công việc nào sắp đến hạn hoặc đang quá hạn, ai chịu trách nhiệm?
+5. Tình trạng vận hành đang tốt lên hay xấu đi so với các kỳ trước?
+
+Mọi kết luận phải có dữ liệu chứng minh và có thể truy vết về bản ghi nguồn.
+'''
+
